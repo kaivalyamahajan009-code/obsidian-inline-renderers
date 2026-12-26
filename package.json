@@ -1,0 +1,48 @@
+{
+  "name": "obsidian-inline-renderers",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "check": "node web-build.mjs && tsc --noEmit",
+    "test": "node build.mjs && node --import tsx --test --test-concurrency=1 tests/*.test.ts",
+    "test:desktop": "node build.mjs && node tests/desktop.mjs",
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.43.13",
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^22.20.8",
+    "@types/papaparse": "^5.5.3",
+    "@types/three": "^0.188.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^26.1.0",
+    "obsidian": "1.16.0",
+    "playwright-core": "^1.66.1",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3"
+  },
+  "dependencies": {
+    "@asciidoctor/core": "^3.0.4",
+    "@excalidraw/utils": "^0.1.10",
+    "@mdx-js/mdx": "^3.1.1",
+    "@myriaddreamin/typst-ts-renderer": "^0.7.0",
+    "@myriaddreamin/typst-ts-web-compiler": "^0.7.0",
+    "@myriaddreamin/typst.ts": "^0.7.0",
+    "@prinsss/dvi2html": "^0.0.1",
+    "@viz-js/viz": "^3.32.0",
+    "dompurify": "^3.5.2",
+    "jsxgraph": "^1.14.4",
+    "mathlive": "^0.111.4",
+    "memfs": "^4.80.1",
+    "node-tikzjax": "^1.0.5",
+    "papaparse": "^5.7.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sucrase": "^3.35.1",
+    "svgo": "^3.3.5",
+    "tar-fs": "^3.1.5",
+    "three": "^0.188.0",
+    "yaml": "^2.9.1"
+  }
+}

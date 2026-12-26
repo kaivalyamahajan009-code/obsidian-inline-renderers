@@ -1,0 +1,128 @@
+/* One surface, inherited from the note. Keep Obsidian's native edit icon. */
+.ir-block {
+  position: relative;
+  isolation: isolate;
+  min-height: 2rem;
+  margin: .45em 0;
+  padding: .55rem .75rem;
+  border-radius: var(--radius-s, 4px);
+  color: var(--text-normal);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px transparent;
+  transition: box-shadow 100ms;
+}
+.ir-block:hover, .ir-block:focus-within {
+  box-shadow: inset 0 0 0 1px var(--background-modifier-border);
+}
+.ir-block .ir-tools {
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-end: 5px;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  z-index: 1;
+}
+.markdown-source-view .cm-preview-code-block:has(.edit-block-button) .ir-block > .ir-tools { inset-inline-end: 34px; }
+.ir-block button.ir-icon, .ir-block button.ir-more, .ir-block th button {
+  background: transparent;
+  color: var(--text-muted);
+  box-shadow: none;
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.ir-block button.ir-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  border-radius: var(--radius-s);
+  opacity: .74;
+}
+.ir-block button.ir-icon svg { width: 15px; height: 15px; stroke-width: 1.65; }
+.ir-block button.ir-icon:has(.lucide-code-xml),
+.ir-block button.ir-icon:has(.lucide-eye) { opacity: 0; }
+.ir-block:hover > .ir-tools button.ir-icon, .ir-block:focus-within > .ir-tools button.ir-icon { opacity: 1; }
+.ir-block button.ir-icon:hover,.ir-block button.ir-icon:focus-visible {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+  opacity: 1;
+}
+.ir-block button.ir-icon.ir-error { color: var(--text-error); opacity: 1; }
+.ir-block [hidden], .ir-diagnostic[hidden] { display: none !important; }
+.ir-block pre.ir-text, .ir-block pre.ir-text code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  border: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-monospace);
+  font-size: var(--code-size, .9em);
+  line-height: 1.55;
+}
+.ir-block pre.ir-text { padding-inline-end: 4rem; max-height: 28rem; overflow: auto; }
+.ir-block pre.ir-text code { font-size: inherit; }
+.ir-block .ir-output { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+.ir-block .ir-output > :first-child { margin-block-start: 0; }
+.ir-block .ir-output > :last-child { margin-block-end: 0; }
+.ir-block .ir-output > img, .ir-block .ir-output > svg { display: block; margin: .5rem auto; max-width: 100%; height: auto; }
+.ir-block .ir-output > iframe { border: 0; width: 100%; display: block; background: transparent; }
+.ir-block .ir-output .ir-formula { text-align: center; overflow: auto; padding: .45rem 0; }
+.ir-block .ir-output .ir-paper { max-height: 80vh; object-fit: contain; }
+.ir-block .ir-web-frame { margin-inline:auto; }
+.ir-block .ir-web-console { font-family:var(--font-monospace);font-size:var(--code-size);white-space:pre-wrap;max-height:20rem;overflow:auto; }
+.theme-dark .ir-paper { filter: invert(1) hue-rotate(180deg); }
+.ir-scroll { overflow: auto; max-height: 28rem; }
+.ir-block .ir-scroll table { width: 100%; border-collapse: collapse; font-size: .9em; font-variant-numeric: tabular-nums; }
+.ir-block .ir-scroll :is(th,td) { text-align: start; padding: .3em .6em; border: 0; border-bottom: 1px solid var(--background-modifier-border); }
+.ir-block .ir-scroll th button { font-weight: 550; color: inherit; }
+.ir-block .ir-scroll th[aria-sort=ascending] button::after { content: " ↑"; }
+.ir-block .ir-scroll th[aria-sort=descending] button::after { content: " ↓"; }
+.ir-block button.ir-more { font-size: var(--font-ui-small); margin-top: .45em; }
+.ir-tree { font-family: var(--font-monospace); font-size: var(--code-size); max-height: 28rem; overflow: auto; }
+.ir-tree details > div { padding-inline-start: 1.3em; }
+.ir-tree summary { cursor: pointer; color: var(--text-muted); }
+.ir-diagnostic {
+  position: fixed;
+  z-index: 10000;
+  width: max-content;
+  max-width: min(35rem, calc(100vw - 16px));
+  max-height: min(21rem, 44vh);
+  margin: 0;
+  padding: .65rem .85rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  box-shadow: var(--shadow-s);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  font: var(--font-ui-small)/1.5 var(--font-monospace);
+}
+.ir-expanded.modal { width: min(90vw, 76rem); max-width: 95vw; }
+.ir-expanded .modal-content { max-height: 84vh; }
+.ir-expanded .ir-tools { margin-inline-end: 24px; }
+.ir-model { display:block; width:100%; height:clamp(220px,38vh,460px); }
+.ir-inline img { display:inline-block !important; vertical-align:middle; height:1.55em; width:auto; }
+.theme-dark .ir-inline img { filter:invert(1) hue-rotate(180deg); }
+.ir-inline-error { color:var(--text-error); cursor:pointer; }
+.ir-block .ir-formula { position:relative; }
+.ir-num { position:absolute; right:2em; top:50%; transform:translateY(-50%); font-variant-numeric:tabular-nums; }
+.ir-field { display:flex; align-items:center; justify-content:center; gap:.6rem; }
+.ir-field math-field { min-width:5em; max-width:90%; font-size:1.2em; color:inherit; background:transparent; border:0; }
+.ir-field math-field::part(menu-toggle), .ir-field math-field::part(virtual-keyboard-toggle) { display:none; }
+.ir-geogebra { height:clamp(340px,55vh,600px); }
+.ir-expanded .ir-model { height: 72vh; }
+.ir-notebook > .ir-block { border-inline-start: 1px solid var(--background-modifier-border); }
+.ir-confirm pre { max-height: 42vh; overflow:auto; white-space:pre-wrap; }
+@media (hover:none) { .ir-block button.ir-icon { opacity:1 !important; width:36px; height:36px; } }

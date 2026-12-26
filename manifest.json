@@ -1,0 +1,9 @@
+{
+  "id": "inline-renderers",
+  "name": "Inline Renderers",
+  "version": "0.2.0",
+  "minAppVersion": "1.8.0",
+  "description": "Preview diagrams, data, documents and models in notes. Run code explicitly and inspect errors in place.",
+  "author": "Inline Renderers contributors",
+  "isDesktopOnly": true
+}

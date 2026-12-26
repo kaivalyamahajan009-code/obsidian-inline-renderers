@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 405" width="1000" height="405" role="img" aria-labelledby="title desc">
+  <title id="title">Three paths from a fenced block to its output</title>
+  <desc id="desc">The plugin reads the fence name. CSV renders immediately as a sortable table. JSXGraph runs in a sandboxed frame on request. Python runs in a local process after confirmation. Each result appears in the note.</desc>
+  <style>
+    text{font:16px 'Segoe UI',Arial,sans-serif;fill:#242938}
+    .head{font-size:13px;letter-spacing:1.4px;fill:#5b6475;font-weight:600}
+    .name{font-size:18px;font-weight:600}
+    .sub{font-size:15px;fill:#515b6e}
+    .code{font:16px Consolas,'Liberation Mono',monospace}
+    .wire{stroke:#9aa4b6;stroke-width:1.65;fill:none}
+    .icon{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <defs>
+    <marker id="end" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="m1 1 6 3-6 3" stroke="#8792a6" fill="none" stroke-width="1.35"/></marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="403" rx="10" fill="#fff" stroke="#d7dce5"/>
+  <g class="head">
+    <text class="head" x="28" y="36">NOTE</text>
+    <text class="head" x="237" y="36">FENCE</text>
+    <text class="head" x="427" y="36">WHEN IT RUNS</text>
+    <text class="head" x="741" y="36">INLINE RESULT</text>
+  </g>
+  <path d="M26 56H974M221 170H974M221 282H974" stroke="#e1e5ed"/>
+  <path d="M26 172h92l26 26v82H26z" fill="#f5f6fa" stroke="#bbc3d2" stroke-width="1.5"/>
+  <path d="M118 172v26h26" fill="none" stroke="#bbc3d2" stroke-width="1.5"/>
+  <text x="41" y="217" class="code">.md</text>
+  <path d="M42 235h85m-85 14h61" stroke="#98a1b4" stroke-width="3" stroke-linecap="round"/>
+  <path class="wire" d="M144 226h40m0 0V123q0-10 10-10h27M184 226v102q0 10 10 10h27M184 226h37"/>
+  <circle cx="184" cy="226" r="3.5" fill="#8792a6"/>
+  <g transform="translate(0 113)" color="#087b69">
+    <circle cx="240" r="5" fill="currentColor"/>
+    <text x="257" y="5" class="code">csv</text>
+    <path class="wire" marker-end="url(#end)" d="M352 0h51M663 0h49"/>
+    <text x="427" y="-5" class="name">On paste</text>
+    <text x="427" y="20" class="sub">Local CSV parser</text>
+    <g class="icon" transform="translate(742 -15)"><rect width="34" height="30" rx="2"/><path d="M0 10h34M0 20h34M13 0v30"/></g>
+    <text x="795" y="6" class="name">Sortable table</text>
+  </g>
+  <g transform="translate(0 226)" color="#7351bb">
+    <circle cx="240" r="5" fill="currentColor"/>
+    <text x="257" y="5" class="code">jsxgraph</text>
+    <path class="wire" marker-end="url(#end)" d="M352 0h51M663 0h49"/>
+    <text x="427" y="-5" class="name">Press Run</text>
+    <text x="427" y="20" class="sub">Sandboxed web frame</text>
+    <g class="icon" transform="translate(742 -16)"><path d="M0 0v32h35M4 4q14 48 29-2"/><circle cx="24" cy="23" r="3" fill="#fff"/></g>
+    <text x="795" y="6" class="name">Interactive plot</text>
+  </g>
+  <g transform="translate(0 338)" color="#ac541e">
+    <circle cx="240" r="5" fill="currentColor"/>
+    <text x="257" y="5" class="code">python</text>
+    <path class="wire" marker-end="url(#end)" d="M352 0h51M663 0h49"/>
+    <text x="427" y="-5" class="name">Press Run and confirm</text>
+    <text x="427" y="20" class="sub">Local Python process</text>
+    <g class="icon" transform="translate(742 -15)"><rect width="34" height="30" rx="3"/><path d="m7 8 7 7-7 7m10 0h10"/></g>
+    <text x="795" y="6" class="name">Text or figures</text>
+  </g>
+</svg>
