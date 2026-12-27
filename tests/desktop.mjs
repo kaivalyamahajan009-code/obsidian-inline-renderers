@@ -135,9 +135,10 @@ try {
   await check("mdx","# Hello {2+3}","iframe",true);
   await delay(500);
   console.log("MDX content",await Promise.all(page.frames().slice(1).map(f=>f.locator("body").innerText({timeout:2000}).catch(()=>"-"))));
-  await check("jsxgraph","board.create('point',[2,1]);","iframe",true);
+  await check("jsxgraph","board.create('functiongraph',[x=>x*x]);","iframe",true);
   await delay(700);
   console.log("Board",await page.evaluate(()=>[...document.querySelectorAll(".ir-diagnostic")].map(e=>e.textContent)),await Promise.all(page.frames().slice(1).map(f=>f.locator("svg").count())));
+  assert.equal(await page.locator(".block-language-jsxgraph .ir-web-console-line").count(),0,"JSXGraph curves must compile");
   await check("excalidraw",JSON.stringify({type:"excalidraw",version:2,elements:[{type:"rectangle",id:"a",x:0,y:0,width:140,height:50,strokeWidth:1,angle:0,strokeColor:"#111111",backgroundColor:"transparent",fillStyle:"solid",roughness:1,opacity:100,seed:1,groupIds:[],boundElements:[]}]}),"img");
   await check("mathlive","x^2","math-field");
   await page.evaluate(()=>{

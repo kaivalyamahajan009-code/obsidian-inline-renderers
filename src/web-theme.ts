@@ -161,6 +161,8 @@ export function formatThemeCss(
     `  font-size: ${theme.fontSize};`,
     `  line-height: ${theme.lineHeight};`,
     "}",
+    // Contain child margins so they count towards the measured frame height.
+    "body { display: flow-root; }",
     extraCss,
   ]
     .filter(Boolean)

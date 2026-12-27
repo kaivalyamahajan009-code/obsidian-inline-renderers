@@ -11,6 +11,7 @@ import { renderData } from "./data";
 import { renderModel } from "./models";
 import { lines, parseNotebook } from "./notebook";
 import { isActiveHtml, renderWeb } from "./web";
+import { GRAPH_CSP } from "./web-policy";
 import { confirmNative, Preferences } from "./preferences";
 import { runNative, runNotebook } from "./native";
 import { typeset, disposeTypesetWorkers } from "./typeset";
@@ -242,7 +243,7 @@ export default class InlineRenderers extends Plugin {
       }else if(lang==="geogebra"){
         geogebra(out,source);
       }else if(lang==="jsxgraph"){
-        renderWeb(out,"html-live",await graphDocument(source,this.assets),signal,fail);
+        renderWeb(out,"html-live",await graphDocument(source,this.assets),signal,fail,GRAPH_CSP);
       }else if(lang==="mdx"){
         renderWeb(out,"jsx",await mdx(source),signal,fail);
       }else if(["quarto","quarto-cli","rst","asciidoc"].includes(lang)){

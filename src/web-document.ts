@@ -429,11 +429,12 @@ export function buildLiveHtmlDocument(
   source: string,
   theme: WebThemeSnapshot,
   token: string,
+  policy = LIVE_CSP,
 ): string {
   const themeStyle = formatThemeCss(theme);
   const bridge = buildBridgeScriptSource(token, { blockExternalLinks: true });
   const injection = [
-    cspMetaTag(LIVE_CSP),
+    cspMetaTag(policy),
     '<meta charset="utf-8">',
     `<style>${themeStyle}</style>`,
     `<script>${bridge}</script>`,

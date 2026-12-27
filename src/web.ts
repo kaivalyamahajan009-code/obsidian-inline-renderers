@@ -98,6 +98,7 @@ export function renderWeb(
   source: string,
   signal: AbortSignal,
   onError: (error: Error) => void,
+  livePolicy?: string,
 ): void {
   if (signal.aborted) return;
 
@@ -243,7 +244,7 @@ export function renderWeb(
     const token = createRenderToken(win);
     let srcdoc: string;
     if (normalized === "html-live") {
-      srcdoc = buildLiveHtmlDocument(source, theme, token);
+      srcdoc = buildLiveHtmlDocument(source, theme, token, livePolicy);
     } else {
       const transpiled = transpileWebScript(normalized, source);
       srcdoc = buildLiveScriptDocument(

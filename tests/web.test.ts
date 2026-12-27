@@ -10,6 +10,7 @@ import {
   buildScriptRunnerSource,
 } from "../src/web-document";
 import {
+  GRAPH_CSP,
   LIVE_CSP,
   MAX_CONSOLE_LINES,
   MESSAGE_CHANNEL,
@@ -370,6 +371,22 @@ test("renderWeb configures html-live with opaque allow-scripts sandbox and prese
     assert.ok(!LIVE_CSP.includes("unsafe-eval"));
     assert.ok(srcdoc.includes('.n { color: cyan; }'));
     assert.ok(srcdoc.includes('document.getElementById("out").textContent = "live";'));
+  } finally {
+    controller.abort();
+    dom.window.close();
+  }
+});
+
+test("only an explicit graph policy permits eval, and it stays offline", () => {
+  assert.ok(GRAPH_CSP.includes("'unsafe-eval'"));
+  assert.ok(GRAPH_CSP.includes("connect-src 'none'"));
+  const { dom, host } = createHostEnv();
+  const controller = new AbortController();
+  try {
+    renderWeb(host, "html-live", "<p>Graph</p>", controller.signal, () => {}, GRAPH_CSP);
+    const iframe = getIframe(host);
+    assert.equal(iframe.getAttribute("sandbox"), "allow-scripts");
+    assert.ok(getSrcdoc(iframe).includes(GRAPH_CSP));
   } finally {
     controller.abort();
     dom.window.close();

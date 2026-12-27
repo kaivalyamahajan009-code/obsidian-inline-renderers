@@ -2,11 +2,62 @@
 
 An **Obsidian desktop plugin** that turns Markdown code blocks into equations, diagrams, sortable tables, interactive graphs and 3D models. You can also run a calculation and see its result in the same note.
 
-[Download the plugin](https://github.com/kaivalyamahajan009-code/obsidian-inline-renderers/releases/latest/download/inline-renderers.zip) · [Renderer reference](docs/renderers.md) · [Example note](Examples.md) · [Math and documents](Math%20and%20documents.md)
+[Download the plugin](https://github.com/kaivalyamahajan009-code/obsidian-inline-renderers/releases/latest/download/inline-renderers.zip) · [Gallery](docs/gallery.md) · [Example notes](examples) · [Renderer reference](docs/renderers.md)
 
-![Markdown source beside Obsidian Reading view. A CSV block becomes a table and Python waits for a click on the play icon.](docs/preview.png)
+![The same physics note twice. Obsidian on its own shows the circuit, equation and plot as code. With the plugin they appear as a circuit diagram, numbered equations and a graph.](docs/images/before-after.png)
 
-The two blocks above come from the same [gradient clipping example](Examples.md). The CSV table appears as soon as you paste it. The Python calculation waits for you to press **Run**.
+Both sides are the same file, [Physics notes.md](examples/Physics%20notes.md). Your notes stay plain Markdown, so they still open anywhere.
+
+**Contents:** [Why use it](#why-use-it) · [What you can make](#what-you-can-make) · [Install](#install) · [Try it](#try-it-in-a-note) · [What you need](#what-you-need) · [Safety](#what-runs-when) · [Pick a renderer](#pick-a-renderer) · [Troubleshooting](#troubleshooting)
+
+## Why use it
+
+![Five separate apps that each export a picture into a note, compared with one note that holds both the source and the result.](docs/images/one-note.svg)
+
+A pasted screenshot goes stale as soon as the numbers change. Here the text that makes the figure lives in the note, so you can edit it, search it and keep it in version control.
+
+## What you can make
+
+Each picture is a real note from the [examples folder](examples), captured in Obsidian. Copy one into your vault to try it.
+
+### Study notes with circuits, equations and plots
+
+For physics, maths and engineering courses. Equations are numbered, and you can refer to them in your text. SymPy solves the last step. [Open the note](examples/Physics%20notes.md)
+
+<img src="docs/images/note-physics-notes.png" width="620" alt="A note about charging a capacitor with a circuit, two aligned equations, a voltage curve and the solved time 0.461">
+
+### Lessons people can play with
+
+For teachers and visual learners. Drag the point and the tangent and slope follow. It works offline. [Open the note](examples/Lesson.md)
+
+<img src="docs/images/drag-tangent.gif" width="620" alt="A point dragged along a parabola while its tangent line and slope value update">
+
+### Lab logs that do the analysis
+
+For researchers and students. Readings, code and the fitted plot stay together, so you can see how you got the number. [Open the note](examples/Experiment%20log.md)
+
+<img src="docs/images/note-experiment-log.png" width="620" alt="A pendulum experiment with a table of readings, a fitted line and an estimate of g">
+
+### Design docs with a working prototype
+
+For developers and designers. Sketch the architecture, show a sample response and try the form without leaving the note. [Open the note](examples/Design%20doc.md)
+
+<img src="docs/images/note-design-doc.png" width="620" alt="A link shortener design with a request diagram, an expandable JSON response and a working form">
+
+### Part reviews in 3D
+
+For makers and engineers. Turn an STL, OBJ, PLY, glTF or GLB file beside its dimensions. [Open the note](examples/3D%20part.md)
+
+<img src="docs/images/orbit-gear.gif" width="620" alt="A spur gear turning as it is dragged">
+
+**[See all 18 blocks in the gallery](docs/gallery.md)**, each with the text to copy and a picture of the result.
+
+<details>
+<summary>What it looks like in a dark theme</summary>
+
+![The physics note in a dark theme, with the circuit and plot recoloured to match](docs/images/dark-theme.png)
+
+</details>
 
 ## Install
 
@@ -37,13 +88,30 @@ board.create('functiongraph', [x => a.Value() * x * x]);
 ```
 ````
 
-To try a full note, copy [Examples.md](Examples.md) or [Math and documents.md](Math%20and%20documents.md) into your vault.
+![A parabola with a slider above it that controls its width.](docs/images/gallery-jsxgraph.png)
+
+> [!NOTE]
+> JSXGraph curves do not draw in version 0.2.0. The fix is on `main` and will be in the next release. Until then, [build from source](#build-from-source) to use this block.
+
+To try a full note, copy any file from [examples](examples), [Examples.md](Examples.md) or [Math and documents.md](Math%20and%20documents.md) into your vault.
+
+## What you need
+
+Most blocks work as soon as you enable the plugin. Install another tool only if you want the blocks that use it.
+
+![Tables, equations, diagrams, interactive blocks, 3D models and saved notebooks need nothing extra. Typst, TikZ, PGFPlots and CircuiTikZ need Node.js. Python, C, Julia, Pandoc and Quarto blocks need the matching tool. GeoGebra needs internet.](docs/images/what-you-need.svg)
 
 ## What runs when?
 
 ![Three representative paths from Markdown to output. CSV renders automatically. JSXGraph runs in a sandboxed frame after a click. Python runs in a local process after confirmation.](docs/rendering.svg)
 
 The word after the opening backticks selects the renderer. Unknown languages stay ordinary code blocks. A static HTML block previews automatically, while HTML containing scripts or event handlers waits for **Run**.
+
+Local code always takes three steps, so opening a note never runs it.
+
+![Press play, check the code in the confirmation dialog, then see the printed value and plot in the note.](docs/images/run-steps.png)
+
+![Previews read only the vault files you name and do not use the network. Web blocks run in a sandbox with no file access and fetch blocked. Local code has the same access as your account.](docs/images/what-code-can-reach.svg)
 
 > [!WARNING]
 > Python, Julia, C, C++, SymPy, Python notebook cells and the Quarto CLI can run with your operating system permissions. Review the source in the confirmation dialog. Local programs can access files and the network.
@@ -76,7 +144,27 @@ See the [renderer reference](docs/renderers.md) for aliases, file formats, math 
 - **Insert existing content.** Open the command palette and choose **Render selection as…**, **Embed a vault file** or **Insert a math template**.
 - **Keep an edit.** Runtime results are temporary. MathLive writes LaTeX back to its original block only when you click the checkmark.
 
-If a block stays as text, check the view mode, the closing backticks and whether another plugin owns that block name. If a local tool is missing, set its executable path under **Settings → Inline Renderers**.
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| The block stays as plain text | Switch from Source mode to Live Preview or Reading view. Check that the closing backticks are there. |
+| A different plugin draws the block | Use another name for it, such as `python-live` or `mermaid-live`. See the [aliases](docs/renderers.md). |
+| A red warning icon | Hover over it to read the message, or click to keep it open. The picture below shows one. |
+| A tool is missing | Install it, then set its path under **Settings → Inline Renderers** if it still isn't found. |
+| The first run is slow | The first Python, C++ or TikZ block can take much longer than later ones. If it times out, run it again. |
+
+![A JSON block with a typing mistake. The message shows the unexpected character.](docs/images/error.png)
+
+## Questions
+
+**Does it change my notes?** No. Results are drawn on top of the text and are not saved. The exceptions are actions you take yourself: saving a MathLive equation, using an insert command, or pasting a complete SVG, HTML, TikZ or Jupyter document, which gets wrapped in a block. You can turn that last one off in settings.
+
+**What if I remove the plugin?** Your notes stay readable. The blocks go back to being ordinary code blocks, as in the left half of the first picture.
+
+**Does it work on a phone or tablet?** No. It is for Obsidian on desktop only.
+
+**Does it work offline?** Yes, except GeoGebra and any local code that uses the network.
 
 ## Build from source
 

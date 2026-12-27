@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" width="1000" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">Five separate apps compared with one note</title>
+  <desc id="desc">On the left, a spreadsheet, plotting script, circuit editor, graphing site and 3D viewer each export a picture into a note. On the right, csv, python, circuitikz, jsxgraph and model blocks sit in one note beside their results.</desc>
+  <style>
+    text{font:16px 'Segoe UI',Arial,sans-serif;fill:#242938}
+    .head{font-size:13px;letter-spacing:1.4px;fill:#5b6475;font-weight:600}
+    .title{font-size:20px;font-weight:600}
+    .name{font-size:17px;font-weight:600}
+    .sub{font-size:15px;fill:#515b6e}
+    .code{font:15px Consolas,'Liberation Mono',monospace}
+    .wire{stroke:#9aa4b6;stroke-width:1.65;fill:none}
+    .icon{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <defs><marker id="end" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="m1 1 6 3-6 3" stroke="#8792a6" fill="none" stroke-width="1.35"/></marker></defs>
+  <rect x="1" y="1" width="998" height="458" rx="10" fill="#fff" stroke="#d7dce5"/>
+  <text x="28" y="40" class="title">Usual way</text>
+  <text x="28" y="64" class="sub">Work elsewhere, paste a picture</text>
+  <text x="556" y="40" class="title">With Inline Renderers</text>
+  <text x="556" y="64" class="sub">The source and the result share one note</text>
+  <path d="M520 24V446" stroke="#e1e5ed"/>
+  <path d="M372 92h94l26 26v242H372z" fill="#f5f6fa" stroke="#bbc3d2" stroke-width="1.5"/>
+  <path d="M466 92v26h26" fill="none" stroke="#bbc3d2" stroke-width="1.5"/>
+  <g class="icon" color="#087b69" transform="translate(30 111)"><rect width="34" height="30" rx="2"/><path d="M0 10h34M0 20h34M13 0v30"/></g>
+  <text x="80" y="131">Spreadsheet</text>
+  <path class="wire" marker-end="url(#end)" d="M212 126h146"/>
+  <rect x="394" y="112" width="62" height="28" rx="3" fill="#fff" stroke="#bbc3d2" stroke-dasharray="4 3"/>
+  <g class="icon" color="#ac541e" transform="translate(30 161)"><path d="M0 0v30h35M3 24l9-10 8 5 12-15"/></g>
+  <text x="80" y="181">Plotting script</text>
+  <path class="wire" marker-end="url(#end)" d="M212 176h146"/>
+  <rect x="394" y="162" width="62" height="28" rx="3" fill="#fff" stroke="#bbc3d2" stroke-dasharray="4 3"/>
+  <g class="icon" color="#2b62b8" transform="translate(30 211)"><path d="M0 15h7l3-8 5 16 5-16 5 16 3-8h7"/></g>
+  <text x="80" y="231">Circuit editor</text>
+  <path class="wire" marker-end="url(#end)" d="M212 226h146"/>
+  <rect x="394" y="212" width="62" height="28" rx="3" fill="#fff" stroke="#bbc3d2" stroke-dasharray="4 3"/>
+  <g class="icon" color="#7351bb" transform="translate(30 261)"><path d="M0 0v30h35M4 4q14 44 29-2"/></g>
+  <text x="80" y="281">Graphing site</text>
+  <path class="wire" marker-end="url(#end)" d="M212 276h146"/>
+  <rect x="394" y="262" width="62" height="28" rx="3" fill="#fff" stroke="#bbc3d2" stroke-dasharray="4 3"/>
+  <g class="icon" color="#087b69" transform="translate(30 311)"><path d="M17 0 32 8v15l-15 8L2 23V8zM2 8l15 8 15-8M17 16v15"/></g>
+  <text x="80" y="331">3D viewer</text>
+  <path class="wire" marker-end="url(#end)" d="M212 326h146"/>
+  <rect x="394" y="312" width="62" height="28" rx="3" fill="#fff" stroke="#bbc3d2" stroke-dasharray="4 3"/>
+  <text x="285" y="116" class="sub" text-anchor="middle">export</text>
+  <path d="M556 92h390l26 26v242H556z" fill="#f5f6fa" stroke="#bbc3d2" stroke-width="1.5"/>
+  <path d="M946 92v26h26" fill="none" stroke="#bbc3d2" stroke-width="1.5"/>
+  <text x="578" y="131" class="code" fill="#087b69">```csv</text>
+  <path class="wire" marker-end="url(#end)" d="M706 126h118"/>
+  <g class="icon" color="#087b69" transform="translate(852 111)"><rect width="34" height="30" rx="2"/><path d="M0 10h34M0 20h34M13 0v30"/></g>
+  <text x="578" y="181" class="code" fill="#ac541e">```python</text>
+  <path class="wire" marker-end="url(#end)" d="M706 176h118"/>
+  <g class="icon" color="#ac541e" transform="translate(852 161)"><path d="M0 0v30h35M3 24l9-10 8 5 12-15"/></g>
+  <text x="578" y="231" class="code" fill="#2b62b8">```circuitikz</text>
+  <path class="wire" marker-end="url(#end)" d="M706 226h118"/>
+  <g class="icon" color="#2b62b8" transform="translate(852 211)"><path d="M0 15h7l3-8 5 16 5-16 5 16 3-8h7"/></g>
+  <text x="578" y="281" class="code" fill="#7351bb">```jsxgraph</text>
+  <path class="wire" marker-end="url(#end)" d="M706 276h118"/>
+  <g class="icon" color="#7351bb" transform="translate(852 261)"><path d="M0 0v30h35M4 4q14 44 29-2"/></g>
+  <text x="578" y="331" class="code" fill="#087b69">```model</text>
+  <path class="wire" marker-end="url(#end)" d="M706 326h118"/>
+  <g class="icon" color="#087b69" transform="translate(852 311)"><path d="M17 0 32 8v15l-15 8L2 23V8zM2 8l15 8 15-8M17 16v15"/></g>
+  <path d="M26 384H494M556 384H972" stroke="#e1e5ed"/>
+  <text x="28" y="412" class="name">To change a value</text>
+  <text x="28" y="436" class="sub">Reopen the app, export again, replace the picture.</text>
+  <text x="556" y="412" class="name">To change a value</text>
+  <text x="556" y="436" class="sub">Edit the text in the note. If it is code, run it again.</text>
+</svg>

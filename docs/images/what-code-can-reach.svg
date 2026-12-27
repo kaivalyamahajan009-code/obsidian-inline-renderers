@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" width="1000" height="380" role="img" aria-labelledby="title desc">
+  <title id="title">What each kind of block can reach</title>
+  <desc id="desc">Previews start automatically and read only the vault files you name and do not use the network. Web blocks start when you press Run, in a sandbox that blocks files and fetch requests. Local code starts after you press Run and confirm, and has the same file and network access as your account.</desc>
+  <style>
+    text{font:16px 'Segoe UI',Arial,sans-serif;fill:#242938}
+    .head{font-size:13px;letter-spacing:1.4px;fill:#5b6475;font-weight:600}
+    .title{font-size:20px;font-weight:600}
+    .name{font-size:17px;font-weight:600}
+    .sub{font-size:15px;fill:#515b6e}
+    .code{font:15px Consolas,'Liberation Mono',monospace}
+    .wire{stroke:#9aa4b6;stroke-width:1.65;fill:none}
+    .icon{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <defs><marker id="end" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="m1 1 6 3-6 3" stroke="#8792a6" fill="none" stroke-width="1.35"/></marker></defs>
+  <rect x="1" y="1" width="998" height="378" rx="10" fill="#fff" stroke="#d7dce5"/>
+  <text x="28" y="38" class="head">BLOCK</text>
+  <text x="300" y="38" class="head">WHEN IT STARTS</text>
+  <text x="560" y="38" class="head">YOUR FILES</text>
+  <text x="792" y="38" class="head">NETWORK</text>
+  <path d="M26 56H974M26 160H974M26 264H974" stroke="#e1e5ed"/>
+  <rect x="28" y="76" width="5" height="68" rx="2.5" fill="#087b69"/>
+  <text x="46" y="92" class="name">Previews</text>
+  <text x="46" y="116" class="code" fill="#515b6e">csv, latex, dot, svg,</text>
+  <text x="46" y="136" class="code" fill="#515b6e">typst, tikz, model</text>
+  <text x="300" y="102">As soon as you leave</text>
+  <text x="300" y="124">the block</text>
+  <g transform="translate(572 97)" color="#087b69" class="icon"><circle r="11"/><path d="M-5-5 5 5M5-5-5 5" transform="scale(.8)"/></g>
+  <text x="594" y="102">Vault files you name</text>
+  <g transform="translate(804 97)" color="#087b69" class="icon"><circle r="11"/><path d="M-5-5 5 5M5-5-5 5" transform="scale(.8)"/></g>
+  <text x="826" y="102">Not used</text>
+  <rect x="28" y="180" width="5" height="68" rx="2.5" fill="#7351bb"/>
+  <text x="46" y="196" class="name">Web blocks</text>
+  <text x="46" y="220" class="code" fill="#515b6e">tsx, js, html-live,</text>
+  <text x="46" y="240" class="code" fill="#515b6e">mdx, jsxgraph</text>
+  <text x="300" y="206">When you press Run</text>
+  <g transform="translate(572 201)" color="#087b69" class="icon"><circle r="11"/><path d="M-5-5 5 5M5-5-5 5" transform="scale(.8)"/></g>
+  <text x="594" y="206">No access</text>
+  <g transform="translate(804 201)" color="#087b69" class="icon"><circle r="11"/><path d="M-5-5 5 5M5-5-5 5" transform="scale(.8)"/></g>
+  <text x="826" y="206">Fetch blocked</text>
+  <rect x="28" y="284" width="5" height="68" rx="2.5" fill="#ac541e"/>
+  <text x="46" y="300" class="name">Local code</text>
+  <text x="46" y="324" class="code" fill="#515b6e">python, c, cpp, julia,</text>
+  <text x="46" y="344" class="code" fill="#515b6e">sympy, notebook cells</text>
+  <text x="300" y="310">When you press Run</text>
+  <text x="300" y="332">and confirm the source</text>
+  <g transform="translate(572 305)" color="#b3372f" class="icon"><circle r="11"/><path d="M-6 0 -2 5 7-6" transform="scale(.8)"/></g>
+  <text x="594" y="310">Same as your account</text>
+  <g transform="translate(804 305)" color="#b3372f" class="icon"><circle r="11"/><path d="M-6 0 -2 5 7-6" transform="scale(.8)"/></g>
+  <text x="826" y="310">Allowed</text>
+</svg>

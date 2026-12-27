@@ -3,7 +3,7 @@
 What happens to a gradient of length **5** when the maximum norm is **1**? The update keeps its direction and shrinks to one fifth of its original length.
 
 ```typst
-$ g' = (3, 4) / sqrt(3^2 + 4^2) = (0.6, 0.8) $
+$ g' = ((3, 4)) / sqrt(3^2 + 4^2) = (0.6, 0.8) $
 ```
 
 ## Check the numbers

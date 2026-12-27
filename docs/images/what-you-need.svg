@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 486" width="1000" height="486" role="img" aria-labelledby="title desc">
+  <title id="title">What each block needs</title>
+  <desc id="desc">Tables, equations, common diagrams, interactive blocks, 3D models, AsciiDoc, HTML and saved notebooks need nothing extra. Typst, TikZ, PGFPlots and CircuiTikZ need Node.js 20 or later. Python, SymPy, C, C++, Julia, reStructuredText, Quarto and GeoGebra need the matching tool or an internet connection.</desc>
+  <style>
+    text{font:16px 'Segoe UI',Arial,sans-serif;fill:#242938}
+    .head{font-size:13px;letter-spacing:1.4px;fill:#5b6475;font-weight:600}
+    .title{font-size:20px;font-weight:600}
+    .name{font-size:17px;font-weight:600}
+    .sub{font-size:15px;fill:#515b6e}
+    .code{font:15px Consolas,'Liberation Mono',monospace}
+    .wire{stroke:#9aa4b6;stroke-width:1.65;fill:none}
+    .icon{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <defs><marker id="end" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="m1 1 6 3-6 3" stroke="#8792a6" fill="none" stroke-width="1.35"/></marker></defs>
+  <rect x="1" y="1" width="998" height="484" rx="10" fill="#fff" stroke="#d7dce5"/>
+  <rect x="28" y="28" width="296" height="5" rx="2.5" fill="#087b69"/>
+  <text x="28" y="66" class="title">Nothing extra</text>
+  <text x="28" y="90" class="sub">Works after install</text>
+  <circle cx="33" cy="125" r="4" fill="#087b69"/>
+  <text x="48" y="130" class="name">Tables and trees</text>
+  <text x="48" y="151" class="code" fill="#515b6e">csv tsv json yaml</text>
+  <circle cx="33" cy="177" r="4" fill="#087b69"/>
+  <text x="48" y="182" class="name">Equations</text>
+  <text x="48" y="203" class="code" fill="#515b6e">latex mathlive</text>
+  <circle cx="33" cy="229" r="4" fill="#087b69"/>
+  <text x="48" y="234" class="name">Diagrams</text>
+  <text x="48" y="255" class="code" fill="#515b6e">dot svg excalidraw</text>
+  <circle cx="33" cy="281" r="4" fill="#087b69"/>
+  <text x="48" y="286" class="name">Interactive</text>
+  <text x="48" y="307" class="code" fill="#515b6e">jsxgraph tsx js mdx</text>
+  <circle cx="33" cy="333" r="4" fill="#087b69"/>
+  <text x="48" y="338" class="name">3D models</text>
+  <text x="48" y="359" class="code" fill="#515b6e">model</text>
+  <circle cx="33" cy="385" r="4" fill="#087b69"/>
+  <text x="48" y="390" class="name">Documents</text>
+  <text x="48" y="411" class="code" fill="#515b6e">html asciidoc</text>
+  <circle cx="33" cy="437" r="4" fill="#087b69"/>
+  <text x="48" y="442" class="name">Saved notebooks</text>
+  <text x="48" y="463" class="code" fill="#515b6e">ipynb</text>
+  <rect x="352" y="28" width="296" height="5" rx="2.5" fill="#2b62b8"/>
+  <text x="352" y="66" class="title">Node.js 20+</text>
+  <text x="352" y="90" class="sub">One install, four formats</text>
+  <circle cx="357" cy="125" r="4" fill="#2b62b8"/>
+  <text x="372" y="130" class="name">Typeset math</text>
+  <text x="372" y="151" class="code" fill="#515b6e">typst</text>
+  <circle cx="357" cy="177" r="4" fill="#2b62b8"/>
+  <text x="372" y="182" class="name">Drawings</text>
+  <text x="372" y="203" class="code" fill="#515b6e">tikz</text>
+  <circle cx="357" cy="229" r="4" fill="#2b62b8"/>
+  <text x="372" y="234" class="name">Function plots</text>
+  <text x="372" y="255" class="code" fill="#515b6e">pgfplots</text>
+  <circle cx="357" cy="281" r="4" fill="#2b62b8"/>
+  <text x="372" y="286" class="name">Circuits</text>
+  <text x="372" y="307" class="code" fill="#515b6e">circuitikz</text>
+  <rect x="676" y="28" width="296" height="5" rx="2.5" fill="#ac541e"/>
+  <text x="676" y="66" class="title">The matching tool</text>
+  <text x="676" y="90" class="sub">Only for the blocks you use</text>
+  <circle cx="681" cy="125" r="4" fill="#ac541e"/>
+  <text x="696" y="130" class="name">Python</text>
+  <text x="696" y="151" class="code" fill="#515b6e">python sympy</text>
+  <circle cx="681" cy="177" r="4" fill="#ac541e"/>
+  <text x="696" y="182" class="name">C or C++ compiler</text>
+  <text x="696" y="203" class="code" fill="#515b6e">c cpp</text>
+  <circle cx="681" cy="229" r="4" fill="#ac541e"/>
+  <text x="696" y="234" class="name">Julia</text>
+  <text x="696" y="255" class="code" fill="#515b6e">julia</text>
+  <circle cx="681" cy="281" r="4" fill="#ac541e"/>
+  <text x="696" y="286" class="name">Pandoc</text>
+  <text x="696" y="307" class="code" fill="#515b6e">rst qmd</text>
+  <circle cx="681" cy="333" r="4" fill="#ac541e"/>
+  <text x="696" y="338" class="name">Quarto</text>
+  <text x="696" y="359" class="code" fill="#515b6e">quarto-cli</text>
+  <circle cx="681" cy="385" r="4" fill="#ac541e"/>
+  <text x="696" y="390" class="name">Internet connection</text>
+  <text x="696" y="411" class="code" fill="#515b6e">geogebra</text>
+</svg>

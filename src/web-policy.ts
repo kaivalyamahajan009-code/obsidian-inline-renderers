@@ -46,6 +46,13 @@ export const LIVE_CSP = [
   "form-action 'none'",
 ].join("; ");
 
+// JSXGraph compiles its curves and formulas from strings. Its frame already runs
+// arbitrary scripts at an opaque origin, so eval grants no additional reach.
+export const GRAPH_CSP = LIVE_CSP.replace(
+  "script-src 'unsafe-inline'",
+  "script-src 'unsafe-inline' 'unsafe-eval'",
+);
+
 const LANGUAGE_ALIASES: Record<string, WebLanguage> = {
   svg: "svg",
   "svg-live": "svg",
